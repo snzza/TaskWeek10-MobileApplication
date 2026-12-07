@@ -1,0 +1,652 @@
+{
+  "info": {
+    "_postman_id": "d4d57c50-a4a8-4f04-baed-904e1cb5b430",
+    "name": "09 Notification API - Uji Coba 6.3 (hasil)",
+    "description": "Langkah 6.3 a-j terhadap notification_api lokal, beserta respons asli. Isi variabel api_key dengan ADMIN_API_KEY dari .env sebelum Send ulang.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60348867",
+    "_collection_link": "https://go.postman.co/collection/60348867-d4d57c50-a4a8-4f04-baed-904e1cb5b430?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "a) Tanpa API key - 401",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/users",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "401 UNAUTHORIZED",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "status": "UNAUTHORIZED",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"message\": \"API key tidak ada atau salah (header X-API-Key)\",\n    \"success\": false\n}"
+        }
+      ]
+    },
+    {
+      "name": "b) Statistik - 200",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/stats",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "stats"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "stats"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"devices\": 0,\n        \"notifications\": 0,\n        \"unread\": 0,\n        \"users\": 5\n    },\n    \"message\": \"OK\",\n    \"success\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "c) Filter prodi - 200",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/users?prodi=Sistem Informasi",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "prodi",
+              "value": "Sistem Informasi"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users?prodi=Sistem Informasi",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "prodi",
+                  "value": "Sistem Informasi"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"data\": [\n        {\n            \"angkatan\": 2022,\n            \"created_at\": \"2026-12-01T09:40:52\",\n            \"device_count\": 0,\n            \"email\": \"andi@kampus.ac.id\",\n            \"firebase_uid\": \"seed-uid-003\",\n            \"id\": 3,\n            \"is_active\": true,\n            \"last_login_at\": null,\n            \"name\": \"Andi Wijaya\",\n            \"nim\": \"2202015\",\n            \"phone\": \"081200000003\",\n            \"photo_url\": null,\n            \"prodi\": \"Sistem Informasi\",\n            \"role\": \"mahasiswa\",\n            \"updated_at\": \"2026-12-01T09:40:52\"\n        },\n        {\n            \"angkatan\": 2022,\n            \"created_at\": \"2026-12-01T09:40:52\",\n            \"device_count\": 0,\n            \"email\": \"rina@kampus.ac.id\",\n            \"firebase_uid\": \"seed-uid-004\",\n            \"id\": 4,\n            \"is_active\": true,\n            \"last_login_at\": null,\n            \"name\": \"Rina Lestari\",\n            \"nim\": \"2202016\",\n            \"phone\": null,\n            \"photo_url\": null,\n            \"prodi\": \"Sistem Informasi\",\n            \"role\": \"mahasiswa\",\n            \"updated_at\": \"2026-12-01T09:40:52\"\n        }\n    ],\n    \"message\": \"OK\",\n    \"success\": true,\n    \"total\": 2\n}"
+        }
+      ]
+    },
+    {
+      "name": "d) Data tidak ada - 404",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/users/99",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "99"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "404 NOT FOUND",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/99",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "99"
+              ]
+            }
+          },
+          "status": "NOT FOUND",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"message\": \"User tidak ditemukan\",\n    \"success\": false\n}"
+        }
+      ]
+    },
+    {
+      "name": "e) Validasi gagal - 422",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"nim\": \"x\", \"angkatan\": \"abc\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "422 UNPROCESSABLE ENTITY",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"nim\": \"x\", \"angkatan\": \"abc\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "status": "UNPROCESSABLE ENTITY",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"errors\": {\n        \"angkatan\": \"Angkatan harus tahun, contoh 2024\",\n        \"nim\": \"NIM 5-20 karakter, hanya huruf/angka\"\n    },\n    \"message\": \"Data tidak valid\",\n    \"success\": false\n}"
+        }
+      ]
+    },
+    {
+      "name": "f) Konflik NIM - 409",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"nim\": \"2301002\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "409 CONFLICT",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"nim\": \"2301002\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "status": "CONFLICT",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"errors\": {\n        \"nim\": \"NIM sudah terdaftar\"\n    },\n    \"message\": \"NIM sudah dipakai user lain\",\n    \"success\": false\n}"
+        }
+      ]
+    },
+    {
+      "name": "g) Berhasil ubah - 200",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"phone\": \"0812 3456 7890\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"phone\": \"0812 3456 7890\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"angkatan\": 2023,\n        \"created_at\": \"2026-12-01T09:40:52\",\n        \"devices\": [],\n        \"email\": \"budi@kampus.ac.id\",\n        \"firebase_uid\": \"seed-uid-001\",\n        \"id\": 1,\n        \"is_active\": true,\n        \"last_login_at\": null,\n        \"name\": \"Budi Santoso\",\n        \"nim\": \"2301001\",\n        \"notification_stats\": {\n            \"read_count\": 0,\n            \"received\": 0\n        },\n        \"phone\": \"0812 3456 7890\",\n        \"photo_url\": null,\n        \"prodi\": \"Teknik Informatika\",\n        \"role\": \"mahasiswa\",\n        \"updated_at\": \"2026-12-01T09:54:16\"\n    },\n    \"message\": \"OK\",\n    \"success\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "h) Kirim notifikasi ke user seed - 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target_type\": \"user\",\n  \"user_id\": 2,\n  \"title\": \"Tes\",\n  \"body\": \"Isi\",\n  \"data\": { \"k\": \"v\" }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "notifications"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "201 CREATED",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_type\": \"user\",\n  \"user_id\": 2,\n  \"title\": \"Tes\",\n  \"body\": \"Isi\",\n  \"data\": { \"k\": \"v\" }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ]
+            }
+          },
+          "status": "CREATED",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"failed_count\": 0,\n        \"id\": 1,\n        \"recipient_count\": 1,\n        \"results\": [],\n        \"sent_count\": 0\n    },\n    \"message\": \"Notifikasi disimpan & dikirim\",\n    \"success\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "i) Riwayat notifikasi - 200",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/notifications/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "notifications",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"body\": \"Isi\",\n        \"created_at\": \"2026-12-01T09:54:18\",\n        \"data\": {\n            \"k\": \"v\"\n        },\n        \"failed_count\": 0,\n        \"fcm_response\": [],\n        \"id\": 1,\n        \"image_url\": null,\n        \"recipients\": [\n            {\n                \"email\": \"sari@kampus.ac.id\",\n                \"is_read\": false,\n                \"name\": \"Sari Dewi\",\n                \"nim\": \"2301002\",\n                \"read_at\": null,\n                \"user_id\": 2\n            }\n        ],\n        \"sent_count\": 0,\n        \"target\": \"sari@kampus.ac.id\",\n        \"target_type\": \"user\",\n        \"title\": \"Tes\"\n    },\n    \"message\": \"OK\",\n    \"success\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "j) Method salah - 405",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "405 METHOD NOT ALLOWED",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "status": "METHOD NOT ALLOWED",
+          "code": 405,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Method HTTP tidak diizinkan untuk endpoint ini\",\n    \"success\": false\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "api_key",
+      "value": ""
+    },
+    {
+      "key": "firebase_id_token",
+      "value": ""
+    }
+  ]
+}

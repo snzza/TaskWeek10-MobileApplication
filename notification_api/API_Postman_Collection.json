@@ -1,0 +1,618 @@
+{
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000"
+		},
+		{
+			"key": "api_key",
+			"value": ""
+		},
+		{
+			"key": "firebase_id_token",
+			"value": ""
+		}
+	],
+	"info": {
+		"description": "Uji endpoint admin notification_api (Langkah 6.1 - 6.3). Isi variabel api_key dengan ADMIN_API_KEY dari .env.",
+		"name": "09 Notification API - Admin (Bab 6)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "6.2 Daftar Endpoint Admin",
+			"item": [
+				{
+					"name": "GET /api/health (tanpa auth)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/health",
+							"path": [
+								"api",
+								"health"
+							]
+						},
+						"header": []
+					}
+				},
+				{
+					"name": "GET /api/stats",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/stats",
+							"path": [
+								"api",
+								"stats"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "GET /api/users",
+					"request": {
+						"method": "GET",
+						"url": {
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "prodi",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "role",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "angkatan",
+									"value": "",
+									"disabled": true
+								}
+							],
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users?search=&prodi=&role=&angkatan=",
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "GET /api/users/:id",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users/1",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "PUT /api/users/:id",
+					"request": {
+						"body": {
+							"raw": "{\n  \"phone\": \"0812 3456 7890\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							},
+							"mode": "raw"
+						},
+						"method": "PUT",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users/1",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					}
+				},
+				{
+					"name": "DELETE /api/users/:id",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users/5",
+							"path": [
+								"api",
+								"users",
+								"5"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "GET /api/prodi",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/prodi",
+							"path": [
+								"api",
+								"prodi"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "GET /api/devices",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/devices",
+							"path": [
+								"api",
+								"devices"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "DELETE /api/devices/:id",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/devices/1",
+							"path": [
+								"api",
+								"devices",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "GET /api/notifications",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/notifications",
+							"path": [
+								"api",
+								"notifications"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "GET /api/notifications/:id",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/notifications/1",
+							"path": [
+								"api",
+								"notifications",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "POST /api/notifications",
+					"request": {
+						"body": {
+							"raw": "{\n  \"target_type\": \"user\",\n  \"user_id\": 2,\n  \"title\": \"Tes\",\n  \"body\": \"Isi\",\n  \"data\": { \"k\": \"v\" }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							},
+							"mode": "raw"
+						},
+						"method": "POST",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/notifications",
+							"path": [
+								"api",
+								"notifications"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "6.3 Uji Coba Bertahap",
+			"item": [
+				{
+					"name": "a) Tanpa API key - 401",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users",
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"header": []
+					}
+				},
+				{
+					"name": "b) Statistik - 200",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/stats",
+							"path": [
+								"api",
+								"stats"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "c) Filter prodi - 200",
+					"request": {
+						"method": "GET",
+						"url": {
+							"query": [
+								{
+									"key": "prodi",
+									"value": "Sistem Informasi"
+								}
+							],
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users?prodi=Sistem Informasi",
+							"path": [
+								"api",
+								"users"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "d) Data tidak ada - 404",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users/99",
+							"path": [
+								"api",
+								"users",
+								"99"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "e) Validasi gagal - 422",
+					"request": {
+						"body": {
+							"raw": "{ \"nim\": \"x\", \"angkatan\": \"abc\" }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							},
+							"mode": "raw"
+						},
+						"method": "PUT",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users/1",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					}
+				},
+				{
+					"name": "f) Konflik NIM - 409",
+					"request": {
+						"body": {
+							"raw": "{ \"nim\": \"2301002\" }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							},
+							"mode": "raw"
+						},
+						"method": "PUT",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users/1",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					}
+				},
+				{
+					"name": "g) Berhasil ubah - 200",
+					"request": {
+						"body": {
+							"raw": "{ \"phone\": \"0812 3456 7890\" }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							},
+							"mode": "raw"
+						},
+						"method": "PUT",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/users/1",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					}
+				},
+				{
+					"name": "h) Kirim notifikasi ke user seed - 201",
+					"request": {
+						"body": {
+							"raw": "{\n  \"target_type\": \"user\",\n  \"user_id\": 2,\n  \"title\": \"Tes\",\n  \"body\": \"Isi\",\n  \"data\": { \"k\": \"v\" }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							},
+							"mode": "raw"
+						},
+						"method": "POST",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/notifications",
+							"path": [
+								"api",
+								"notifications"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					}
+				},
+				{
+					"name": "i) Riwayat notifikasi - 200",
+					"request": {
+						"method": "GET",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/notifications/1",
+							"path": [
+								"api",
+								"notifications",
+								"1"
+							]
+						},
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "j) Method salah - 405",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"host": [
+								"{{base_url}}"
+							],
+							"raw": "{{base_url}}/api/health",
+							"path": [
+								"api",
+								"health"
+							]
+						},
+						"header": []
+					}
+				}
+			]
+		}
+	]
+}
